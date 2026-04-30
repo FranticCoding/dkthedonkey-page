@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DK THE DONKEY</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --surface: #0d0d1a;
+    --accent: #00f5a0;
+    --accent2: #7000ff;
+    --accent3: #ff2d6b;
+    --text: #e8e8f0;
+    --muted: #555570;
+    --border: rgba(0,245,160,0.15);
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+position: fixed;
+width: 12px; height: 12px;
+background: var(–accent);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9999;
+transform: translate(-50%, -50%);
+transition: transform 0.1s ease, background 0.2s;
+mix-blend-mode: screen;
+}
+.cursor-ring {
+position: fixed;
+width: 36px; height: 36px;
+border: 1px solid var(–accent);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9998;
+transform: translate(-50%, -50%);
+transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
+opacity: 0.5;
+}
+
+/* Noise overlay */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.035’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 9990;
+opacity: 0.4;
+}
+
+/* Grid lines background */
+.grid-bg {
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(0,245,160,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,245,160,0.03) 1px, transparent 1px);
+background-size: 60px 60px;
+pointer-events: none;
+z-index: 0;
+}
+
+/* ─── HERO ─── */
+#hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 0 8vw;
+position: relative;
+overflow: hidden;
+}
+
+.hero-glow {
+position: absolute;
+width: 600px; height: 600px;
+background: radial-gradient(circle, rgba(112,0,255,0.18) 0%, transparent 70%);
+top: -100px; right: -100px;
+pointer-events: none;
+animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+.hero-glow2 {
+position: absolute;
+width: 400px; height: 400px;
+background: radial-gradient(circle, rgba(0,245,160,0.12) 0%, transparent 70%);
+bottom: 60px; left: 10%;
+pointer-events: none;
+animation: pulseGlow 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes pulseGlow {
+from { transform: scale(1); opacity: 0.7; }
+to   { transform: scale(1.2); opacity: 1; }
+}
+
+.tag {
+font-family: ‘Share Tech Mono’, monospace;
+color: var(–accent);
+font-size: 0.75rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+margin-bottom: 1.5rem;
+opacity: 0;
+animation: fadeUp 0.8s 0.2s forwards;
+}
+
+h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(5rem, 16vw, 14rem);
+line-height: 0.88;
+letter-spacing: -0.01em;
+color: var(–text);
+position: relative;
+z-index: 2;
+opacity: 0;
+animation: fadeUp 0.9s 0.4s forwards;
+}
+
+h1 .highlight {
+-webkit-text-stroke: 2px var(–accent);
+color: transparent;
+display: inline-block;
+position: relative;
+}
+
+.hero-sub {
+margin-top: 2rem;
+font-size: clamp(1rem, 2vw, 1.2rem);
+color: var(–muted);
+max-width: 480px;
+line-height: 1.7;
+opacity: 0;
+animation: fadeUp 0.9s 0.6s forwards;
+}
+
+.hero-badges {
+display: flex;
+gap: 0.75rem;
+margin-top: 2.5rem;
+flex-wrap: wrap;
+opacity: 0;
+animation: fadeUp 0.9s 0.8s forwards;
+}
+
+.badge {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 0.4rem 0.9rem;
+border: 1px solid var(–border);
+background: rgba(0,245,160,0.04);
+color: var(–accent);
+border-radius: 2px;
+transition: background 0.2s, border-color 0.2s;
+}
+.badge:hover {
+background: rgba(0,245,160,0.1);
+border-color: var(–accent);
+}
+
+.scroll-hint {
+position: absolute;
+bottom: 2.5rem;
+left: 8vw;
+display: flex;
+align-items: center;
+gap: 0.75rem;
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+color: var(–muted);
+opacity: 0;
+animation: fadeUp 1s 1.2s forwards;
+}
+.scroll-line {
+width: 40px;
+height: 1px;
+background: var(–muted);
+animation: expandLine 2s 1.5s ease infinite;
+}
+@keyframes expandLine {
+0%, 100% { width: 40px; opacity: 0.5; }
+50% { width: 70px; opacity: 1; }
+}
+
+/* Visualizer bars */
+.visualizer {
+position: absolute;
+right: 8vw;
+bottom: 6rem;
+display: flex;
+align-items: flex-end;
+gap: 4px;
+height: 80px;
+opacity: 0.5;
+}
+.bar {
+width: 4px;
+background: var(–accent);
+border-radius: 2px 2px 0 0;
+animation: barAnim var(–dur, 1s) ease-in-out infinite alternate;
+}
+@keyframes barAnim {
+from { height: 10%; }
+to   { height: 100%; }
+}
+
+/* ─── SECTIONS ─── */
+section {
+position: relative;
+z-index: 1;
+padding: 8rem 8vw;
+}
+
+.section-label {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.7rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–accent3);
+margin-bottom: 1rem;
+}
+
+.section-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(2.5rem, 6vw, 5rem);
+letter-spacing: 0.02em;
+line-height: 1;
+margin-bottom: 3rem;
+}
+
+/* ─── ABOUT ─── */
+#about {
+border-top: 1px solid var(–border);
+}
+
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 5rem;
+align-items: center;
+}
+
+.about-text p {
+font-size: 1.05rem;
+line-height: 1.85;
+color: #aaaac0;
+margin-bottom: 1.5rem;
+}
+
+.about-text p strong {
+color: var(–text);
+font-weight: 500;
+}
+
+.about-visual {
+position: relative;
+}
+
+.avatar-block {
+width: 100%;
+aspect-ratio: 1;
+max-width: 380px;
+background: var(–surface);
+border: 1px solid var(–border);
+position: relative;
+overflow: hidden;
+border-radius: 4px;
+}
+
+.avatar-block::before {
+content: ‘DK’;
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 10rem;
+color: rgba(0,245,160,0.06);
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+pointer-events: none;
+}
+
+.avatar-inner {
+position: absolute;
+inset: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+}
+
+.avatar-icon {
+font-size: 5rem;
+filter: grayscale(0.2);
+}
+
+.corner-tag {
+position: absolute;
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.15em;
+color: var(–accent);
+padding: 0.3rem 0.6rem;
+border: 1px solid var(–border);
+background: rgba(0,0,0,0.5);
+}
+.corner-tag.tl { top: 1rem; left: 1rem; }
+.corner-tag.br { bottom: 1rem; right: 1rem; }
+
+/* ─── SKILLS ─── */
+#skills {
+border-top: 1px solid var(–border);
+background: var(–surface);
+}
+
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 1.5rem;
+}
+
+.skill-card {
+border: 1px solid var(–border);
+padding: 2rem;
+background: rgba(0,0,0,0.3);
+border-radius: 4px;
+position: relative;
+overflow: hidden;
+transition: border-color 0.3s, transform 0.3s;
+}
+.skill-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+background: var(–card-accent, var(–accent));
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.4s ease;
+}
+.skill-card:hover::before { transform: scaleX(1); }
+.skill-card:hover {
+border-color: rgba(0,245,160,0.3);
+transform: translateY(-4px);
+}
+
+.skill-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+.skill-name {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.5rem;
+letter-spacing: 0.05em;
+margin-bottom: 0.5rem;
+}
+.skill-desc {
+font-size: 0.88rem;
+color: var(–muted);
+line-height: 1.65;
+}
+
+/* Progress bars */
+.skill-bar-wrap {
+margin-top: 1.2rem;
+height: 3px;
+background: rgba(255,255,255,0.06);
+border-radius: 99px;
+overflow: hidden;
+}
+.skill-bar {
+height: 100%;
+background: var(–card-accent, var(–accent));
+border-radius: 99px;
+width: 0;
+transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── MUSIC ─── */
+#music {
+border-top: 1px solid var(–border);
+}
+
+.music-links {
+display: flex;
+flex-direction: column;
+gap: 1px;
+margin-top: 2rem;
+}
+
+.music-link {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1.5rem 0;
+border-bottom: 1px solid var(–border);
+text-decoration: none;
+color: var(–text);
+transition: padding-left 0.3s, color 0.2s;
+position: relative;
+overflow: hidden;
+}
+.music-link::before {
+content: ‘’;
+position: absolute;
+left: -100%; top: 0; bottom: 0;
+width: 100%;
+background: linear-gradient(90deg, rgba(0,245,160,0.04), transparent);
+transition: left 0.4s ease;
+}
+.music-link:hover::before { left: 0; }
+.music-link:hover { padding-left: 1rem; color: var(–accent); }
+
+.music-link-left {
+display: flex;
+align-items: center;
+gap: 1.2rem;
+}
+.music-link-num {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.65rem;
+color: var(–muted);
+width: 2ch;
+}
+.music-link-name {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.8rem;
+letter-spacing: 0.03em;
+}
+.music-link-sub {
+font-size: 0.78rem;
+color: var(–muted);
+margin-top: 0.1rem;
+}
+.music-link-arrow {
+font-size: 1.2rem;
+transition: transform 0.3s;
+}
+.music-link:hover .music-link-arrow { transform: translateX(6px); }
+
+/* ─── CONTACT ─── */
+#contact {
+border-top: 1px solid var(–border);
+background: var(–surface);
+text-align: center;
+}
+
+#contact .section-title {
+font-size: clamp(3rem, 8vw, 7rem);
+}
+
+.contact-sub {
+color: var(–muted);
+font-size: 1rem;
+margin-bottom: 3rem;
+letter-spacing: 0.05em;
+}
+
+.contact-links {
+display: flex;
+justify-content: center;
+gap: 1.5rem;
+flex-wrap: wrap;
+}
+
+.cta-btn {
+display: inline-flex;
+align-items: center;
+gap: 0.6rem;
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.8rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 1rem 2rem;
+border: 1px solid var(–accent);
+color: var(–accent);
+text-decoration: none;
+background: transparent;
+border-radius: 2px;
+transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.cta-btn:hover {
+background: var(–accent);
+color: var(–bg);
+transform: translateY(-2px);
+}
+.cta-btn.ghost {
+border-color: var(–border);
+color: var(–muted);
+}
+.cta-btn.ghost:hover {
+background: rgba(255,255,255,0.05);
+color: var(–text);
+}
+
+/* ─── FOOTER ─── */
+footer {
+padding: 2rem 8vw;
+border-top: 1px solid var(–border);
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 1rem;
+}
+footer .wordmark {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.2rem;
+letter-spacing: 0.1em;
+color: var(–muted);
+}
+footer .copy {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.65rem;
+color: var(–muted);
+letter-spacing: 0.1em;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* NAV */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+padding: 1.5rem 8vw;
+display: flex;
+justify-content: space-between;
+align-items: center;
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+background: rgba(8,8,16,0.7);
+border-bottom: 1px solid rgba(0,245,160,0.06);
+}
+
+.nav-logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.4rem;
+letter-spacing: 0.1em;
+color: var(–text);
+text-decoration: none;
+}
+.nav-logo span { color: var(–accent); }
+
+.nav-links {
+display: flex;
+gap: 2.5rem;
+list-style: none;
+}
+.nav-links a {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 0.68rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–muted);
+text-decoration: none;
+transition: color 0.2s;
+}
+.nav-links a:hover { color: var(–accent); }
+
+/* Waveform decoration */
+.waveform {
+display: flex;
+align-items: center;
+gap: 2px;
+opacity: 0.3;
+}
+.waveform span {
+display: block;
+width: 2px;
+background: var(–accent);
+border-radius: 1px;
+animation: wave var(–d) ease-in-out infinite alternate;
+}
+@keyframes wave {
+from { height: 4px; }
+to   { height: 20px; }
+}
+
+@media (max-width: 700px) {
+.about-grid { grid-template-columns: 1fr; }
+.nav-links { display: none; }
+.visualizer { display: none; }
+h1 { font-size: 4.5rem; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grid-bg"></div>
+
+<nav>
+  <a href="#" class="nav-logo">DK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="waveform">
+    <span style="--d:0.6s"></span><span style="--d:0.8s"></span><span style="--d:0.5s"></span>
+    <span style="--d:1.1s"></span><span style="--d:0.7s"></span><span style="--d:0.9s"></span>
+    <span style="--d:0.6s"></span><span style="--d:0.8s"></span><span style="--d:0.5s"></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="tag">// Producer · Developer · Creator</div>
+  <h1>DK THE<br><span class="highlight">DONKEY</span></h1>
+  <p class="hero-sub">Making beats from the intersection of technology and sound. Code by day, studio by night.</p>
+  <div class="hero-badges">
+    <span class="badge">Beat Maker</span>
+    <span class="badge">Tech Head</span>
+    <span class="badge">BandLab Artist</span>
+    <span class="badge">Music Producer</span>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+
+  <div class="visualizer" id="visualizer"></div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="section-label">// 001 — About</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-title">Who<br>I Am</div>
+      <p>I'm <strong>DK the Donkey</strong> — a producer and tech enthusiast who lives where <strong>music meets machines</strong>. Whether I'm crafting hard-hitting beats or diving deep into the latest tech, I bring the same obsessive energy to everything I do.</p>
+      <p>I build my sounds from scratch — layering drums, sampling textures, and engineering melodies that hit different. BandLab is my base of operations, but the vibe travels everywhere.</p>
+      <p>Music is <strong>the code I love most</strong>.</p>
+      <div class="hero-badges" style="margin-top:1.5rem;">
+        <span class="badge">Producer</span>
+        <span class="badge">Engineer</span>
+        <span class="badge">Innovator</span>
+      </div>
+    </div>
+    <div class="about-visual reveal" style="transition-delay:0.15s">
+      <div class="avatar-block">
+        <div class="avatar-inner">
+          <div class="avatar-icon">🎧</div>
+          <div style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;color:var(--muted);">DK_THE_DONKEY.exe</div>
+        </div>
+        <div class="corner-tag tl">ID // DK</div>
+        <div class="corner-tag br">STATUS // ACTIVE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="section-label reveal">// 002 — Skills</div>
+  <div class="section-title reveal">What I<br>Bring</div>
+  <div class="skills-grid">
+    <div class="skill-card reveal" style="--card-accent:#00f5a0;transition-delay:0.05s">
+      <div class="skill-icon">🥁</div>
+      <div class="skill-name">Beat Production</div>
+      <div class="skill-desc">From boom-bap to trap to experimental — crafting drum patterns and grooves that make speakers knock.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+    </div>
+    <div class="skill-card reveal" style="--card-accent:#7000ff;transition-delay:0.1s">
+      <div class="skill-icon">🎛️</div>
+      <div class="skill-name">Sound Design</div>
+      <div class="skill-desc">Building textures, synths, and atmospheres from the ground up. Every sound has a purpose.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div>
+    </div>
+    <div class="skill-card reveal" style="--card-accent:#ff2d6b;transition-delay:0.15s">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Tech & Software</div>
+      <div class="skill-desc">Deeply into the tools — DAWs, hardware, software, and whatever's on the cutting edge of the industry.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
+    </div>
+    <div class="skill-card reveal" style="--card-accent:#00d4ff;transition-delay:0.2s">
+      <div class="skill-icon">🎚️</div>
+      <div class="skill-name">Mixing</div>
+      <div class="skill-desc">Balancing frequencies, levels, and space to make tracks feel polished and alive.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="75"></div></div>
+    </div>
+    <div class="skill-card reveal" style="--card-accent:#ffaa00;transition-delay:0.25s">
+      <div class="skill-icon">🎵</div>
+      <div class="skill-name">Melody & Sampling</div>
+      <div class="skill-desc">Finding the flip, building hooks, and chopping samples into something completely new.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+    </div>
+    <div class="skill-card reveal" style="--card-accent:#00f5a0;transition-delay:0.3s">
+      <div class="skill-icon">🚀</div>
+      <div class="skill-name">Innovation</div>
+      <div class="skill-desc">Always experimenting, always learning. If there's a better way to make or hear music, I'm finding it.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+
+<section id="music">
+  <div class="section-label reveal">// 003 — Music</div>
+  <div class="section-title reveal">Find My<br>Sound</div>
+  <div class="music-links reveal">
+    <a href="https://www.bandlab.com/dkthedonkey" target="_blank" class="music-link">
+      <div class="music-link-left">
+        <span class="music-link-num">01</span>
+        <div>
+          <div class="music-link-name">BandLab</div>
+          <div class="music-link-sub">Beats, tracks & projects — my main hub</div>
+        </div>
+      </div>
+      <span class="music-link-arrow">→</span>
+    </a>
+    <a href="https://soundcloud.com/fg-records" target="_blank" class="music-link">
+      <div class="music-link-left">
+        <span class="music-link-num">02</span>
+        <div>
+          <div class="music-link-name">SoundCloud</div>
+          <div class="music-link-sub">FG Records — streams & releases</div>
+        </div>
+      </div>
+      <span class="music-link-arrow">→</span>
+    </a>
+    <div class="music-link" style="cursor:default;">
+      <div class="music-link-left">
+        <span class="music-link-num">03</span>
+        <div>
+          <div class="music-link-name">YouTube</div>
+          <div class="music-link-sub">Coming soon</div>
+        </div>
+      </div>
+      <span class="music-link-arrow" style="color:var(--muted)">→</span>
+    </div>
+    <div class="music-link" style="cursor:default;">
+      <div class="music-link-left">
+        <span class="music-link-num">04</span>
+        <div>
+          <div class="music-link-name">Collabs</div>
+          <div class="music-link-sub">Open to working — reach out</div>
+        </div>
+      </div>
+      <span class="music-link-arrow" style="color:var(--muted)">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="section-label reveal">// 004 — Contact</div>
+  <div class="section-title reveal">Let's<br>Create</div>
+  <p class="contact-sub reveal">Got a beat idea? A collab? Just want to talk tech?</p>
+  <div class="contact-links reveal">
+    <a href="https://www.bandlab.com/dkthedonkey" target="_blank" class="cta-btn">🎧 BandLab</a>
+    <a href="mailto:dk@dkthedonkey.com" class="cta-btn ghost">✉ Email Me</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark">DK THE DONKEY</div>
+  <div class="copy">© 2026 — ALL RIGHTS RESERVED</div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .skill-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width='54px'; ring.style.height='54px'; ring.style.opacity='0.8'; });
+    el.addEventListener('mouseleave', () => { ring.style.width='36px'; ring.style.height='36px'; ring.style.opacity='0.5'; });
+  });
+
+  // Visualizer bars
+  const vis = document.getElementById('visualizer');
+  const heights = [30,55,80,45,70,95,60,40,75,55,85,35,65,90,50];
+  heights.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const dur = (0.5 + Math.random() * 0.8).toFixed(2) + 's';
+    bar.style.cssText = `--dur:${dur};height:${h}%;animation-delay:${(i*0.07).toFixed(2)}s`;
+    vis.appendChild(bar);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars
+        e.target.querySelectorAll('.skill-bar[data-width]').forEach(bar => {
+          setTimeout(() => bar.style.width = bar.dataset.width + '%', 300);
+        });
+        // Trigger parent's bars too
+        if (e.target.classList.contains('skill-card')) {
+          e.target.querySelectorAll('.skill-bar[data-width]').forEach(bar => {
+            setTimeout(() => bar.style.width = bar.dataset.width + '%', 300);
+          });
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
